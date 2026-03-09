@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .ongo{
+            background-color: black;
+            width: 60px;
+            height: 9px;
+            position:relative;
+            top:73px;
+            display: none;
+        }
+        button{
+            border-radius: 10px;
+            color: blue;
+            background-color:aqua;
+            margin: 5px;
+        }
+        h2{
+            color: red;
+        }
+    </style>
+</head>
+<body> 
+    <a href="Untitled-1.html"> lab7.2</a>
+    <div class="ongo" id="bar"></div>
+    <button onclick="random()">Санамсаргүй тоо</button>
+    <h2 id="result"></h2>
+    <div id="options-container" style="margin-top: 20px;"></div>
+
+<script>
+let num = 0;
+
+function random() {
+    num = Math.floor(Math.random() * (20000 - 10000 + 1)) + 10000;
+    document.getElementById("result").innerHTML = num;
+
+    // 2 секунд харуулж дараа нь арилгана
+    setTimeout(function () {
+        document.getElementById("result").innerHTML = "";
+        generateOptions(); // 4 сонголт гаргах
+    }, 2000);
+
+    // progress bar
+    const bar = document.getElementById("bar");
+    bar.style.display = "block";
+    setTimeout(() => { bar.style.display = "none"; }, 2000);
+}
+
+function generateOptions() {
+    const container = document.getElementById("options-container");
+    container.innerHTML = ""; // өмнөх товчлууруудыг арилгана
+
+    // options массивт зөв тоо + 3 худал тоо
+    let options = [num];
+    while(options.length < 4) {
+        let fakeNum = Math.floor(Math.random() * (20000 - 10000 + 1)) + 10000;
+        if (!options.includes(fakeNum)) {
+            options.push(fakeNum);
+        }
+    }
+
+    // санамсаргүй эрэмбэлнэ
+    options.sort(() => Math.random() - 0.5);
+
+    // товчлуурууд үүсгэх
+    options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.innerHTML = opt;
+        btn.onclick = () => shalgah(opt);
+        container.appendChild(btn);
+    });
+}
+
+function shalgah(selectedNum) {
+    if (selectedNum === num) {
+        alert("Зөв байна!");
+    } else {
+        alert("Буруу тоо. " + num);
+    }
+    document.getElementById("options-container").innerHTML = "";
+}
+</script>
+</body>
+</html>
